@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f0c29;
+  --foreground: #ededed;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-bg-strong: rgba(255, 255, 255, 0.20);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-border-dim: rgba(255, 255, 255, 0.10);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --glass-shadow-lg: 0 16px 64px rgba(0, 0, 0, 0.24);
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-blur-heavy: blur(40px) saturate(200%);
+  --glass-radius: 20px;
+  --glass-radius-sm: 12px;
+  --glass-radius-pill: 999px;
+  --glass-refraction: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  --accent-purple: #a78bfa;
+  --accent-blue: #60a5fa;
+  --accent-teal: #2dd4bf;
+  --accent-green: #4ade80;
+  --accent-amber: #fbbf24;
+  --accent-red: #f87171;
+  --accent-pink: #f472b6;
+  --orb-1: rgba(167, 139, 250, 0.35);
+  --orb-2: rgba(96, 165, 250, 0.30);
+  --orb-3: rgba(45, 212, 191, 0.25);
+  --orb-4: rgba(244, 114, 182, 0.20);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(0, 0, 0, 0.25);
+    --glass-bg-strong: rgba(0, 0, 0, 0.40);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-dim: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.40);
+    --orb-1: rgba(139, 92, 246, 0.40);
+    --orb-2: rgba(59, 130, 246, 0.35);
+    --orb-3: rgba(20, 184, 166, 0.30);
+    --orb-4: rgba(236, 72, 153, 0.25);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: var(--glass-shadow-lg);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-refraction-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--glass-refraction);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60px;
+  width: 40px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: skewX(-15deg);
+  transition: none;
+  opacity: 0;
+}
+.glass-shimmer:hover::after {
+  opacity: 1;
+  left: calc(100% + 60px);
+  transition: left 0.6s ease, opacity 0.1s;
+}
+
+.mesh-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+.mesh-background .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: drift linear infinite;
+}
+
+.orb-1 { width: 600px; height: 600px; background: var(--orb-1); top: -10%; left: -10%; animation-duration: 25s; }
+.orb-2 { width: 500px; height: 500px; background: var(--orb-2); top: 40%; right: -5%; animation-duration: 20s; animation-delay: -8s; }
+.orb-3 { width: 400px; height: 400px; background: var(--orb-3); bottom: -10%; left: 30%; animation-duration: 30s; animation-delay: -15s; }
+.orb-4 { width: 350px; height: 350px; background: var(--orb-4); top: 20%; left: 50%; animation-duration: 22s; animation-delay: -5s; }
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(60px, -40px) scale(1.1); }
+  50%  { transform: translate(-40px, 80px) scale(0.95); }
+  75%  { transform: translate(80px, 40px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.glass-input {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  padding: 0.75rem 1rem;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.glass-input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(167,139,250,0.4);
+}
